@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Détail de l'adhérent{% endblock %}
+
+{% block content %}
+<h2>{{ adherent.prenom }} {{ adherent.nom }}</h2>
+<p><strong>Date de naissance :</strong> {{ adherent.date_naissance }}</p>
+<p><strong>Numéro de SS :</strong> {{ adherent.numero_securite_sociale }}</p>
+<p><strong>Date d'adhésion :</strong> {{ adherent.date_adhesion }}</p>
+<a href="{% url 'gestion:adherent_update' pk=adherent.pk %}" class="btn btn-warning">Modifier cet adhérent</a>
+<a href="{% url 'gestion:cotisation_create' %}?adherent={{ adherent.pk }}" class="btn btn-primary">Ajouter une cotisation</a>
+<hr>
+<h3>Historique des cotisations</h3>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Date de Versement</th>
+            <th>Montant</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for cotisation in adherent.cotisations.all %}
+        <tr>
+            <td>{{ cotisation.date_versement|date:"d/m/Y" }}</td>
+            <td>{{ cotisation.montant }} €</td>
+            <td>
+                <a href="{% url 'gestion:cotisation_update' cotisation.pk %}" class="btn btn-sm btn-warning">Modifier</a>
+                <a href="{% url 'gestion:cotisation_delete' cotisation.pk %}" class="btn btn-sm btn-danger">Supprimer</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">Aucune cotisation enregistrée pour cet adhérent.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

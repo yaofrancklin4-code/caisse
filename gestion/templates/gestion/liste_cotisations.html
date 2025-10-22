@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Liste des Cotisations{% endblock %}
+
+{% block content %}
+<h2>Liste des Cotisations</h2>
+<a href="{% url 'gestion:cotisation_create' %}" class="btn btn-primary">Ajouter une Cotisation</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Adhérent</th>
+            <th>Montant</th>
+            <th>Date de Versement</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for cotisation in cotisations %}
+        <tr>
+            <td>{{ cotisation.id }}</td>
+            <td>{{ cotisation.adherent.nom }} {{ cotisation.adherent.prenom }}</td>
+            <td>{{ cotisation.montant }} €</td>
+            <td>{{ cotisation.date_versement|date:"d/m/Y" }}</td>
+            <td>
+                <a href="{% url 'gestion:cotisation_update' cotisation.pk %}" class="btn btn-sm btn-warning">Modifier</a>
+                <a href="{% url 'gestion:cotisation_delete' cotisation.pk %}" class="btn btn-sm btn-danger">Supprimer</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">Aucune cotisation trouvée.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

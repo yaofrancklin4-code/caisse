@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Liste des Adhérents{% endblock %}
+
+{% block content %}
+<h2>Liste des Adhérents</h2>
+<a href="{% url 'gestion:adherent_create' %}" class="btn btn-primary">Ajouter un Adhérent</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Date de naissance</th>
+            <th>Numéro de SS</th>
+            <th>Date d'adhésion</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for adherent in adherents %}
+        <tr>
+            <td>{{ adherent.nom }}</td>
+            <td>{{ adherent.prenom }}</td>
+            <td>{{ adherent.date_naissance|date:"d/m/Y" }}</td>
+            <td>{{ adherent.numero_securite_sociale }}</td>
+            <td>{{ adherent.date_adhesion|date:"d/m/Y" }}</td>
+            <td>
+                <a href="{% url 'gestion:adherent_detail' pk=adherent.pk %}" class="btn btn-sm btn-info">Voir</a>
+                <a href="{% url 'gestion:adherent_update' pk=adherent.pk %}" class="btn btn-sm btn-warning">Modifier</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">Aucun adhérent trouvé.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

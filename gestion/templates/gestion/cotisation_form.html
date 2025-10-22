@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if form.instance.pk %}Modifier{% else %}Ajouter{% endif %} une Cotisation{% endblock %}
+
+{% block content %}
+<h2>{% if form.instance.pk %}Modifier{% else %}Ajouter{% endif %} une Cotisation</h2>
+<form method="post">
+    {% csrf_token %}
+    <div class="form-group">
+        <label for="{{ form.adherent.id_for_label }}">Adhérent:</label>
+        {{ form.adherent }}
+    </div>
+    <div class="form-group">
+        <label for="{{ form.montant.id_for_label }}">Montant:</label>
+        {{ form.montant }}
+    </div>
+    <div class="form-group">
+        <label for="{{ form.date_versement.id_for_label }}">Date de Versement:</label>
+        {{ form.date_versement }}
+    </div>
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <a href="{% url 'gestion:cotisation_list' %}" class="btn btn-secondary">Annuler</a>
+</form>
+{% endblock %}

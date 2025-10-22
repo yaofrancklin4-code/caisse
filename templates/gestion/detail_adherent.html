@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Détail de l'adhérent{% endblock %}
+
+{% block content %}
+<h2>{{ adherent.prenom }} {{ adherent.nom }}</h2>
+<p><strong>Date de naissance :</strong> {{ adherent.date_naissance }}</p>
+<p><strong>Numéro de SS :</strong> {{ adherent.numero_securite_sociale }}</p>
+<p><strong>Date d'adhésion :</strong> {{ adherent.date_adhesion }}</p>
+<a href="{% url 'gestion:adherent_update' pk=adherent.pk %}">Modifier cet adherent</a>
+<hr>
+<h3>Historique des cotisations</h3>
+<ul>
+    {% for cotisation in adherent.cotisations.all %}
+    <li>Le {{ cotisation.date_versement }} : {{ cotisation.montant }} €</li>
+    {% empty %}
+    <li>Aucune cotisation enregistrée pour cet adherent.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

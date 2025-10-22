@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Supprimer une Cotisation{% endblock %}
+
+{% block content %}
+<h2>Supprimer une Cotisation</h2>
+<p>Êtes-vous sûr de vouloir supprimer la cotisation de {{ cotisation.adherent.nom }} {{ cotisation.adherent.prenom }} d'un montant de {{ cotisation.montant }} € versée le {{ cotisation.date_versement|date:"d/m/Y" }} ?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Oui, supprimer</button>
+    <a href="{% url 'gestion:cotisation_list' %}" class="btn btn-secondary">Annuler</a>
+</form>
+{% endblock %}
